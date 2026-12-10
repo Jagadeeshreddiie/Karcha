@@ -1,0 +1,128 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0f766e"><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon-192.png><title>Kharcha</title>
+<style>
+:root{--bg:#f3f7f6;--c:#fff;--t:#0f172a;--m:#64748b;--p:#0f766e;--pl:#ccfbf1;--l:#e2e8f0;--r:#dc2626;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1210;--c:#15201d;--t:#e6f1ee;--m:#8aa09b;--p:#2dd4bf;--pl:#134e4a;--l:#25352f;--r:#f87171}}
+*{box-sizing:border-box;margin:0;font-family:inherit}[hidden]{display:none!important}
+body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t)}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+#app{max-width:560px;margin:auto;min-height:100vh;padding-bottom:100px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--bg)}
+header b{flex:1;font-size:19px}.ib{font-size:22px;padding:4px 8px}
+.sy{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--pl);color:var(--p)}
+main{padding:0 12px;display:grid;gap:12px}
+.card{background:var(--c);border-radius:14px;padding:14px;border:1px solid var(--l)}
+.card h3{font-size:14px;margin-bottom:10px}small{color:var(--m);font-size:12px}
+.hero{background:#0f766e;color:#fff;border:0}.hero small{color:#b6efe5}.big{font-size:32px;font-weight:700}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-weight:600}.st small{display:block;font-weight:400}
+.fl{display:flex;align-items:center;gap:14px}.lg{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}.lg s{width:10px;height:10px;border-radius:3px}.lg span{margin-left:auto;font-weight:600}
+.rw{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--l)}.rw:first-of-type{border:0}
+.rw i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:19px}
+.rw div{flex:1;min-width:0}.rw b,.rw small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw>span{text-align:right;font-weight:600}.rw>span small{font-weight:400}
+.dh{display:flex;justify-content:space-between;font-size:12px;color:var(--m);padding:6px 2px 0}
+#fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:max(20px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;background:#0f766e;color:#fff;font-size:30px;box-shadow:0 6px 18px #0f766e66;z-index:6}
+#dr{position:fixed;inset:0;z-index:20;visibility:hidden}#dr.on{visibility:visible}
+#dr u{position:absolute;inset:0;background:#0007;opacity:0;transition:.2s}#dr.on u{opacity:1}
+#dr nav{position:absolute;left:0;top:0;bottom:0;width:270px;background:var(--c);padding:max(20px,env(safe-area-inset-top)) 12px;transform:translateX(-100%);transition:.2s}#dr.on nav{transform:none}
+#dr h2{padding:6px 10px 14px}#dr button{display:block;width:100%;text-align:left;padding:12px 10px;border-radius:10px;font-size:16px}#dr button.on{background:var(--pl);color:var(--p);font-weight:600}
+.btn{background:#0f766e;color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;width:100%}.btn.alt{background:var(--pl);color:var(--p)}.btn.del{background:none;color:var(--r)}
+input,select{width:100%;padding:12px;border:1px solid var(--l);border-radius:12px;background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center}.g{display:flex;flex-wrap:wrap;gap:8px}
+.ch{padding:9px 12px;border-radius:12px;border:1px solid var(--l);background:var(--bg);font-size:14px}.ch i{font-style:normal;margin-right:5px}.ch.on{background:var(--pl);border-color:var(--p);color:var(--p);font-weight:600}
+#sh{position:fixed;inset:0;z-index:30;background:#0007;display:none;align-items:flex-end}#sh.on{display:flex}
+.sheet{background:var(--c);width:100%;max-width:560px;margin:auto;border-radius:20px 20px 0 0;padding:16px 14px max(16px,env(safe-area-inset-bottom));max-height:94vh;overflow:auto;display:grid;gap:12px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.amt{display:flex;align-items:center;font-size:34px;font-weight:700;gap:6px}.amt input{font-size:34px;font-weight:700;border:0;padding:0;background:none}
+#ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;z-index:40;display:none;gap:14px;align-items:center}#ts.on{display:flex}#ts button{color:#5eead4;font-weight:700}
+#lk,#pv{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}#pv{z-index:60;display:none;font-size:22px;font-weight:700}
+#dots{display:flex;gap:14px}#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--p)}#dots i.on{background:var(--p)}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}#pad button{height:72px;border-radius:50%;background:var(--c);border:1px solid var(--l);font-size:26px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.pb{height:8px;border-radius:9px;background:var(--l);overflow:hidden;margin-top:4px}.pb s{display:block;height:100%}
+ol{padding-left:20px;display:grid;gap:6px;font-size:14px}
+</style></head><body>
+<div id=app><header><button class=ib data-a=menu>☰</button><b id=ttl></b><span class=sy id=sy data-a=nav data-v=sheet></span></header><main id=main></main></div>
+<button id=fab data-a=add>+</button><div id=dr><u data-a=menu></u><nav></nav></div><div id=sh></div><div id=ts></div>
+<div id=lk><h2 id=lt></h2><div id=dots><i></i><i></i><i></i><i></i></div><div id=pad></div><button id=fgt data-a=fg><small>Forgot PIN?</small></button></div><div id=pv>Kharcha</div>
+<input type=file id=imf accept=.json hidden>
+<script>
+const $=s=>document.querySelector(s),L=localStorage,td=()=>new Date(),p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),
+R=p=>'₹'+(p/100).toLocaleString('en-IN',{maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ML=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'}),
+sh=(m,n)=>ymd(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
+let S=JSON.parse(L.kh||'null')||{cats:[['Food','🍽️','#f97316'],['Groceries','🛒','#16a34a'],['Trip Plan','✈️','#0ea5e9'],['Team Lunch','🍱','#a855f7'],['Petrol','⛽','#eab308'],['Miscellaneous','📦','#64748b']].map(([n,i,c])=>({n,i,c})),ppl:[],exp:[],q:[],set:{}};
+const save=()=>{L.kh=JSON.stringify(S)},cat=n=>S.cats.find(c=>c.n==n)||{i:'•',c:'#64748b'},inM=m=>S.exp.filter(e=>e.d.startsWith(m)),sum=a=>a.reduce((s,e)=>s+e.my,0);
+let v='home',M=ymd(td()).slice(0,7),F={q:'',c:''},buf='',mode,tmp,hid=0,tt,last;
+const grp=l=>{const m={};l.forEach(e=>m[e.c]=(m[e.c]||0)+e.my);return Object.entries(m).map(([n,v])=>({n,v,c:cat(n).c,i:cat(n).i})).sort((a,b)=>b.v-a.v)};
+const donut=d=>{const T=d.reduce((a,x)=>a+x.v,0)||1;let o=25;return '<svg viewBox="0 0 36 36" width=130 height=130><circle cx=18 cy=18 r=15.9155 fill=none stroke="var(--l)" stroke-width=5 />'+d.map(x=>{const p=x.v/T*100,s=`<circle cx=18 cy=18 r=15.9155 fill=none stroke="${x.c}" stroke-width=5 stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${o}"/>`;o-=p;return s}).join('')+'</svg>'};
+const bars=(a,lb,col,h=80)=>{const mx=Math.max(...a,1),w=300/a.length;return `<svg viewBox="0 0 300 ${h+14}" width=100%>`+a.map((x,i)=>`<rect x="${i*w+1}" y="${h-x/mx*h}" width="${w-2}" height="${x/mx*h}" rx=2 fill="${col}"/>${lb[i]?`<text x="${i*w+w/2}" y="${h+11}" font-size=8 text-anchor=middle fill=currentColor>${lb[i]}</text>`:''}`).join('')+'</svg>'};
+const row=e=>`<div class=rw data-a=ed data-id="${e.id}"><i style="background:${cat(e.c).c}28">${cat(e.c).i}</i><div><b>${esc(e.t||e.c)}</b><small>${esc(e.c)} · ${e.m}${e.ty=='S'?' · Split':''}</small></div><span>${R(e.my)}${e.ty=='S'?`<small>of ${R(e.a)}</small>`:''}</span></div>`;
+const mnav=()=>`<div class="card nav"><button class=ib data-a=mon data-n=-1>‹</button>${ML(M)}<button class=ib data-a=mon data-n=1>›</button></div>`;
+const owed=()=>S.exp.flatMap(e=>(e.sp||[]).filter(s=>!s.ok)).reduce((a,s)=>a+s.s,0);
+const V={
+home(){const cm=ymd(td()).slice(0,7),l=inM(cm),T=sum(l),dn=td().getDate(),dim=new Date(+cm.slice(0,4),+cm.slice(5),0).getDate(),pT=sum(inM(sh(cm,-1)).filter(e=>+e.d.slice(8)<=dn)),g=grp(l),days=Array.from({length:dim},(_,i)=>sum(l.filter(e=>+e.d.slice(8)==i+1))),o=owed(),dl=pT?`${T>=pT?'▲':'▼'} ${R(Math.abs(T-pT))} vs same days last month`:'No data for last month yet';
+return `<div class="card hero"><small>${ML(cm)}</small><div class=big>${R(T)}</div><small>${dl}</small><div class=st><div><small>Today</small>${R(sum(l.filter(e=>e.d==ymd(td()))))}</div><div><small>Daily average</small>${R(T/dn)}</div><div><small>Month-end pace</small>${R(T/dn*dim)}</div></div></div>`+
+(g.length?`<div class=card><h3>Where it went</h3><div class=fl>${donut(g)}<div style=flex:1>${g.slice(0,6).map(x=>`<div class=lg data-a=hc data-c="${esc(x.n)}"><s style=background:${x.c}></s>${x.i} ${esc(x.n)}<span>${R(x.v)}</span></div>`).join('')}</div></div></div><div class=card><h3>Day by day</h3>${bars(days,days.map((_,i)=>i%5==0?i+1:''),'#0f766e')}</div>`:'<div class=card>No expenses this month yet. Tap + to add your first one.</div>')+
+(o?`<div class=card data-a=nav data-v=bal><h3>Others owe you</h3><div class=big>${R(o)}</div><small>Tap to see who</small></div>`:'')+
+(l.length?`<div class=card><h3>Latest</h3>${[...l].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5).map(row).join('')}</div>`:'')},
+hl(){let l=inM(M).filter(e=>(!F.c||e.c==F.c)&&(!F.q||(e.t+e.c+(e.g||'')).toLowerCase().includes(F.q))).sort((a,b)=>b.d.localeCompare(a.d)),k='';if(!l.length)return '<div class=card>Nothing here for this filter.</div>';const m={};l.forEach(e=>(m[e.d]=m[e.d]||[]).push(e));
+return Object.keys(m).map(d=>`<div class=card><div class=dh><span>${new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span><span>${R(sum(m[d]))}</span></div>${m[d].map(row).join('')}</div>`).join('')},
+hist(){return mnav()+`<div class=row><input id=fq placeholder=Search value="${esc(F.q)}"><select id=fc style=width:auto><option value="">All</option>${S.cats.map(c=>`<option ${F.c==c.n?'selected':''}>${esc(c.n)}</option>`).join('')}</select></div><div id=hl style=display:grid;gap:12px>${V.hl()}</div>`},
+rep(){const l=inM(M),T=sum(l),g=grp(l),dim=new Date(+M.slice(0,4),+M.slice(5),0).getDate(),days=Array.from({length:dim},(_,i)=>sum(l.filter(e=>+e.d.slice(8)==i+1))),ms=[5,4,3,2,1,0].map(n=>sh(M,-n)),sp=sum(l.filter(e=>e.ty=='S'));
+return mnav()+`<div class="card hero"><small>Spent (your share)</small><div class=big>${R(T)}</div><small>${l.length} expenses · Split ${R(sp)} · Direct ${R(T-sp)}</small></div>`+
+(l.length?`<div class=card><h3>By category</h3>${g.map(x=>`<div data-a=hc data-c="${esc(x.n)}" style=margin-bottom:10px><div class=lg style=padding:0>${x.i} ${esc(x.n)}<span>${R(x.v)} · ${Math.round(x.v/T*100)}%</span></div><div class=pb><s style="width:${x.v/T*100}%;background:${x.c}"></s></div></div>`).join('')}</div>
+<div class=card><h3>Daily trend</h3>${bars(days,days.map((_,i)=>i%5==0?i+1:''),'#0f766e')}</div>
+<div class=card><h3>Payment mode</h3>${['Cash','UPI','Card'].map(m=>{const x=sum(l.filter(e=>e.m==m));return `<div class=lg>${m}<span>${R(x)}</span></div><div class=pb><s style="width:${x/T*100}%;background:#0f766e"></s></div>`}).join('')}</div>
+<div class=card><h3>Biggest expenses</h3>${[...l].sort((a,b)=>b.my-a.my).slice(0,5).map(row).join('')}</div>`:'<div class=card>No data for this month.</div>')+
+`<div class=card><h3>Last 6 months</h3>${bars(ms.map(m=>sum(inM(m))),ms.map(m=>ML(m).slice(0,3)),'#0ea5e9')}</div>`},
+bal(){const m={};S.exp.forEach(e=>(e.sp||[]).forEach(s=>{if(!s.ok)(m[s.p]=m[s.p]||[]).push({e,s})}));const k=Object.keys(m);return k.length?k.map(p=>`<div class=card><h3>${esc(p)} owes you</h3><div class=big>${R(m[p].reduce((a,x)=>a+x.s.s,0))}</div>${m[p].map(x=>`<div class=lg>${x.e.d.slice(5)} · ${esc(x.e.t||x.e.c)}<span>${R(x.s.s)}</span></div>`).join('')}<br><button class="btn alt" data-a=sa data-p="${esc(p)}">Mark all settled</button></div>`).join(''):'<div class=card>Nobody owes you anything right now.</div>'},
+sheet(){return `<div class=card style=display:grid;gap:10px><h3>Google Sheet sync</h3><input id=su placeholder="Apps Script web app URL" value="${esc(S.set.url||'')}"><input id=sk placeholder="Secret token" value="${esc(S.set.tok||'')}"><button class=btn data-a=st>Save and test connection</button><small>${S.q.length} waiting to sync. Offline entries are sent automatically when you are back online.</small><div class=row><button class="btn alt" data-a=sn>Sync now</button><button class="btn alt" data-a=ra>Re-send all</button></div></div><div class=card><h3>One-time setup</h3><ol><li>Create a Google Sheet.</li><li>Extensions → Apps Script. Paste the contents of Code.gs and set your own TOKEN.</li><li>Deploy → New deployment → Web app. Run as: Me. Access: Anyone.</li><li>Copy the web app URL here, with the same token.</li></ol></div>`},
+set(){return `<div class=card style=display:grid;gap:10px><h3>Security</h3><button class="btn alt" data-a=cp>Change PIN</button><button class="btn alt" data-a=ef>${S.set.fp?'Re-enroll':'Enable'} fingerprint unlock</button></div><div class=card style=display:grid;gap:10px><h3>Your data</h3><small>Everything is stored on this phone only. ${S.set.bk?'Last backup: '+S.set.bk:'You have not made a backup yet.'}</small><button class=btn data-a=ex>Back up to a file</button><button class="btn alt" data-a=im>Restore from backup</button><button class="btn del" data-a=rs>Erase all data</button></div>`}};
+const T={home:'Kharcha',hist:'History',rep:'Reports',bal:'Balances',sheet:'Google Sheet',set:'Settings'},NV=[['home','🏠','Home'],['hist','🧾','History'],['rep','📊','Reports'],['bal','🤝','Balances'],['sheet','📗','Google Sheet'],['set','⚙️','Settings']];
+function render(){$('#ttl').textContent=T[v];$('#main').innerHTML=V[v]();$('#fab').hidden=!/home|hist/.test(v);$('#sy').textContent=S.set.url?(S.q.length?'⟳ '+S.q.length:'✓ Sheet'):'Sheet off';$('#dr nav').innerHTML='<h2>Kharcha</h2>'+NV.map(n=>`<button class="${n[0]==v?'on':''}" data-a=nav data-v=${n[0]}>${n[1]}  ${n[2]}</button>`).join('')}
+const toast=(m,u)=>{const t=$('#ts');t.innerHTML=esc(m)+(u?'<button data-a=undo>Undo</button>':'');t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',5000)};
+/* sheet sync */
+const sx=e=>({id:e.id,date:e.d,category:e.c,description:e.t,amount:e.a/100,paymentType:e.ty=='S'?'Split':'Direct',paymentMode:e.m,myShare:e.my/100,splitWith:(e.w||[]).join(', '),tags:e.g||''});
+const enq=o=>{S.q=S.q.filter(x=>x.id!=o.id);S.q.push(o);save();flush()};let busy;
+async function flush(){if(!S.set.url||busy||!S.q.length||!navigator.onLine)return;busy=1;let ok;try{const ops=S.q.slice(0,25),j=await(await fetch(S.set.url,{method:'POST',body:JSON.stringify({token:S.set.tok,ops})})).json();if(j.ok){S.q=S.q.filter(x=>!ops.includes(x));save();ok=1}else toast(j.error)}catch(e){}busy=0;render();if(ok&&S.q.length)flush()}
+/* lock */
+const H=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S.set.salt+p)))].map(x=>x.toString(16).padStart(2,'0')).join(''),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'f',0,'b'].map(k=>`<button data-a=k data-k=${k}>${k=='f'?'☝️':k=='b'?'⌫':k}</button>`).join('');
+function lock(){buf='';mode=S.set.ph?'ask':'set1';$('#lk').style.display='flex';msg();dots();if(mode=='ask'&&S.set.fp)fpU()}
+const msg=t=>$('#lt').textContent=t||{ask:'Enter your PIN',set1:'Create a 4-digit PIN',set2:'Confirm your PIN'}[mode],dots=()=>document.querySelectorAll('#dots i').forEach((d,i)=>d.className=i<buf.length?'on':''),unlock=()=>{$('#lk').style.display='none';flush();render()};
+async function pin4(){const p=buf;buf='';dots();if(mode=='ask'){if(await H(p)==S.set.ph)unlock();else msg('Wrong PIN. Try again')}else if(mode=='set1'){tmp=p;mode='set2';msg()}else if(p==tmp){S.set.salt=crypto.randomUUID();S.set.ph=await H(p);save();unlock();if(!S.set.fp)efp(1)}else{mode='set1';msg('PINs did not match. Create again')}}
+async function efp(ask){try{if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return toast('No fingerprint available on this device');if(ask&&!confirm('Unlock with your fingerprint too?'))return;const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Kharcha'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'me',displayName:'Me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});S.set.fp=b64(c.rawId);save();toast('Fingerprint enabled')}catch(e){toast('Fingerprint setup cancelled')}}
+async function fpU(){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(S.set.fp),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});unlock()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();$('#pv').style.display='flex'}else{$('#pv').style.display='none';if(S.set.ph&&Date.now()-hid>60000)lock()}});
+/* add / edit */
+const pch=sel=>S.ppl.map(p=>`<button class="ch pp${sel.includes(p)?' on':''}" data-a=pp data-p="${esc(p)}">${esc(p)}</button>`).join('');
+function form(id){const x=S.exp.find(e=>e.id==id)||{},ty=x.ty||'D',m=x.m||'UPI';$('#sh').innerHTML=`<div class=sheet><div class=sh-h><b>${id?'Edit':'New'} expense</b><button class=ib data-a=cl>✕</button></div>
+<div class=amt>₹<input id=fa type=number inputmode=decimal step=0.01 placeholder=0 value="${x.a?x.a/100:''}"></div>
+<div class=g>${S.cats.map(c=>`<button class="ch cc${x.c==c.n?' on':''}" data-a=pk data-n="${esc(c.n)}"><i>${c.i}</i>${esc(c.n)}</button>`).join('')}</div>
+<input id=ft list=dl placeholder="Description, e.g. Lunch at office" value="${esc(x.t||'')}"><datalist id=dl>${[...new Set(S.exp.map(e=>e.t))].filter(Boolean).slice(-60).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+<div class=row><input id=fd type=date value="${x.d||ymd(td())}"><input id=fg placeholder="Tags (optional)" value="${esc(x.g||'')}"></div>
+<div class=g>${[['D','Direct'],['S','Split']].map(a=>`<button class="ch tt${ty==a[0]?' on':''}" data-a=pk data-v=${a[0]}>${a[1]}</button>`).join('')}<span style=flex:1></span>${['Cash','UPI','Card'].map(a=>`<button class="ch mm${m==a?' on':''}" data-a=pk data-m=${a}>${a}</button>`).join('')}</div>
+<div id=spl ${ty=='S'?'':'hidden'} style=display:grid;gap:8px><div class=g id=pc>${pch(x.w||[])}</div><div class=row><input id=np placeholder="Add a person"><button class="btn alt" style=width:auto data-a=ap>Add</button></div><small id=sm></small></div>
+<button class=btn data-a=sv data-id="${id||''}">Save expense</button>${id?'<button class="btn del" data-a=dl data-id="'+id+'">Delete</button>':''}</div>`;$('#sh').className='on';upd()}
+const upd=()=>{const a=Math.round(+$('#fa').value*100),n=document.querySelectorAll('.pp.on').length;$('#spl').hidden=!$('.tt.on[data-v=S]');$('#sm').textContent=n&&a?`You paid the bill. Each person owes ${R(Math.floor(a/(n+1)))}; your share is ${R(a-Math.floor(a/(n+1))*n)}.`:'Pick who shared this bill. It is split equally and you paid.'};
+/* actions */
+const act={menu(){$('#dr').classList.toggle('on')},nav(e,d){v=d.v;$('#dr').classList.remove('on');F={q:'',c:''};render();scrollTo(0,0)},add(){form()},ed(e,d){form(d.id)},cl(){$('#sh').className=''},
+pk(e,d){e.parentElement.querySelectorAll(d.n!=null?'.cc':d.v?'.tt':'.mm').forEach(x=>x.classList.remove('on'));e.classList.add('on');upd()},pp(e){e.classList.toggle('on');upd()},
+ap(){const n=$('#np').value.trim();if(!n)return;const s=[...document.querySelectorAll('.pp.on')].map(x=>x.dataset.p);if(!S.ppl.includes(n))S.ppl.push(n);s.push(n);save();$('#pc').innerHTML=pch(s);$('#np').value='';upd()},
+sv(e,d){const a=Math.round(+$('#fa').value*100),c=$('.cc.on')?.dataset.n;if(!(a>0))return toast('Enter the amount');if(!c)return toast('Pick a category');const old=S.exp.find(x=>x.id==d.id),ty=$('.tt.on').dataset.v,w=ty=='S'?[...document.querySelectorAll('.pp.on')].map(x=>x.dataset.p):[],each=Math.floor(a/(w.length+1)),
+x={id:d.id||crypto.randomUUID(),d:$('#fd').value||ymd(td()),c,t:$('#ft').value.trim(),a,ty:w.length?ty:'D',m:$('.mm.on').dataset.m,w,g:$('#fg').value.trim(),my:w.length?a-each*w.length:a,sp:w.map(p=>({p,s:each,ok:!!old?.sp?.find(z=>z.p==p&&z.ok)}))};
+if(old)S.exp[S.exp.indexOf(old)]=x;else S.exp.push(x);save();enq({id:x.id,type:'upsert',e:sx(x)});act.cl();render();toast('Saved')},
+dl(e,d){const x=S.exp.find(z=>z.id==d.id);S.exp=S.exp.filter(z=>z!=x);last=x;save();enq({id:x.id,type:'delete',date:x.d});act.cl();render();toast('Deleted',1)},
+undo(){if(!last)return;S.exp.push(last);save();enq({id:last.id,type:'upsert',e:sx(last)});last=0;$('#ts').className='';render()},
+k(e,d){if(d.k=='f')return S.set.fp&&mode=='ask'?fpU():0;buf=d.k=='b'?buf.slice(0,-1):buf+d.k;dots();if(buf.length==4)pin4()},
+fg(){if(confirm('Forgot PIN? The only way in is to erase all data on this phone. You can restore from a backup afterwards. Erase now?'))wipe()},
+hc(e,d){F={q:'',c:d.c};v='hist';render()},mon(e,d){M=sh(M,+d.n);render()},sa(e,d){S.exp.forEach(x=>(x.sp||[]).forEach(s=>{if(s.p==d.p)s.ok=true}));save();render()},
+async st(){S.set.url=$('#su').value.trim();S.set.tok=$('#sk').value.trim();save();try{const j=await(await fetch(S.set.url+'?token='+encodeURIComponent(S.set.tok))).json();toast(j.ok?'Connected to your sheet':j.error);if(j.ok)flush()}catch(e){toast('Could not reach the script. Check the URL and your internet.')}render()},
+sn(){flush()},ra(){S.exp.forEach(x=>S.q.push({id:x.id,type:'upsert',e:sx(x)}));S.q=S.q.filter((o,i,a)=>a.findLastIndex(z=>z.id==o.id)==i);save();flush();toast('Sending all expenses')},
+cp(){mode='set1';buf='';$('#lk').style.display='flex';msg();dots()},ef(){efp()},im(){$('#imf').click()},rs(){if(confirm('Erase every expense and setting on this phone?'))wipe()},
+async ex(){const f=new File([JSON.stringify({cats:S.cats,ppl:S.ppl,exp:S.exp})],'kharcha-backup-'+ymd(td())+'.json',{type:'application/json'});S.set.bk=ymd(td());save();if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],title:'Kharcha backup'});return render()}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();render()}};
+const wipe=()=>{L.removeItem('kh');location.reload()};
+document.onclick=e=>{const a=e.target.closest('[data-a]');if(a)act[a.dataset.a]?.(a,a.dataset)};
+document.addEventListener('input',e=>{if(e.target.id=='fq'){F.q=e.target.value.toLowerCase();$('#hl').innerHTML=V.hl()}else if(e.target.id=='fa')upd()});
+document.addEventListener('change',e=>{if(e.target.id=='fc'){F.c=e.target.value;$('#hl').innerHTML=V.hl()}else if(e.target.id=='ft'){const o=[...S.exp].reverse().find(x=>x.t==e.target.value);if(o){if(!$('.cc.on'))document.querySelectorAll('.cc').forEach(b=>b.dataset.n==o.c&&b.classList.add('on'));if(!$('#fa').value)$('#fa').value=o.a/100;upd()}}else if(e.target.id=='imf'){const f=e.target.files[0];if(f)f.text().then(t=>{try{const j=JSON.parse(t);if(!Array.isArray(j.exp))throw 0;if(confirm(`Replace current data with ${j.exp.length} expenses from this backup?`)){S.cats=j.cats||S.cats;S.ppl=j.ppl||[];S.exp=j.exp;save();act.ra();render();toast('Restored')}}catch(x){toast('That is not a valid Kharcha backup')}})}});
+addEventListener('online',flush);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();lock();render();
+</script></body></html>
